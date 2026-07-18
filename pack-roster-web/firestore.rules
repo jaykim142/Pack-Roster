@@ -1,0 +1,55 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Global Helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Validation blueprint for a Dog record
+    function isValidDog(dog) {
+      return dog.keys().hasAll(['name', 'photoUrl', 'kennel'])
+        && dog.keys().size() == 3
+        && dog.name is string && dog.name.size() > 0 && dog.name.size() <= 100
+        && dog.photoUrl is string && dog.photoUrl.size() <= 500000
+        && dog.kennel is string && dog.kennel.size() <= 50;
+    }
+
+    // Dogs Collection rules
+    match /dogs/{dogId} {
+      // Secure list and get queries
+      allow read: if isSignedIn();
+      
+      // Create validation
+      allow create: if isSignedIn()
+        && isValidId(dogId)
+        && isValidDog(incoming());
+
+      // Update validation - restrict fields and enforce schema
+      allow update: if isSignedIn()
+        && isValidId(dogId)
+        && isValidDog(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'photoUrl', 'kennel']);
+
+      // Delete validation
+      allow delete: if isSignedIn() && isValidId(dogId);
+    }
+  }
+}

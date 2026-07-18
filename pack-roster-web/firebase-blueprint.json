@@ -1,0 +1,47 @@
+{
+  "entities": {
+    "Dog": {
+      "title": "Dog",
+      "description": "Represents a single dog checked in at the boarding facility",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique document identifier for this dog"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "The name of the dog"
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 500000,
+          "description": "Base64 encoded thumbnail image or external picture URL"
+        },
+        "kennel": {
+          "type": "string",
+          "enum": [
+            "Not currently boarding",
+            "Building A1",
+            "Building A2",
+            "Building A3",
+            "Building A4",
+            "Building B4",
+            "Building B5",
+            "Building B6"
+          ],
+          "description": "The building assignment of the dog"
+        }
+      },
+      "required": ["name", "photoUrl", "kennel"]
+    }
+  },
+  "firestore": {
+    "/dogs/{dogId}": {
+      "schema": "Dog",
+      "description": "Collection of all dogs managed by the boarding facility staff"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "apiKey": "PLACEHOLDER_API_KEY",
+  "authDomain": "placeholder.firebaseapp.com",
+  "projectId": "placeholder-project-id",
+  "storageBucket": "placeholder.appspot.com",
+  "messagingSenderId": "placeholder",
+  "appId": "placeholder",
+  "firestoreDatabaseId": "(default)"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Pack Roster",
+  "description": "A responsive staff tool for a dog boarding business to look up dogs by photo and name and assign them to buildings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
